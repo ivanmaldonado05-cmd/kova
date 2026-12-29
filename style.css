@@ -175,11 +175,41 @@ legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
   .chips { width: 100%; }
   .filters label { flex: 1 1 90px; }
   .grid { gap: 28px 14px; }
-  .detail { grid-template-columns: minmax(0, 1fr); }
-  .detail .pic { min-height: 0; height: 320px; }
-  .detail .pic svg { width: auto; height: 240px; }
-  .info { padding: 24px 20px; }
-  .info h2 { font-size: 28px; }
+  /* Product view: sizes and button keep their space, the photo takes what's left, so nothing scrolls */
+  #product { width: calc(100% - 24px); max-height: calc(100dvh - 24px); }
+  .detail { display: flex; flex-direction: column; max-height: calc(100dvh - 24px); }
+  .shots { flex: 0 1 400px; min-height: 90px; }
+  .info { flex: none; padding: 12px 16px 16px; }
+  .detail .pic { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+/* The same, side by side, for a phone held sideways */
+@media (max-height: 500px) and (orientation: landscape) {
+  #product { width: calc(100% - 24px); max-height: calc(100dvh - 16px); }
+  .detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .info { padding: 12px 56px 12px 16px; }
+}
+@media (max-width: 760px), (max-height: 500px) and (orientation: landscape) {
+  .detail .pic { position: absolute; inset: 0; height: auto; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .detail .pic svg { width: auto; height: 90%; }
+  .thumbs { left: 10px; bottom: 10px; }
+  .thumbs button { width: 48px; height: 48px; border-radius: 10px; }
+  .info { gap: 8px; }
+  .info h2 { font-size: 22px; }
+  .info .price { font-size: 20px; }
+  .info .btn { min-height: 48px; padding-block: 8px; }
+  .info .note, .info .error { font-size: 14px; line-height: 1.35; }
+  .info legend { margin-bottom: 4px; font-size: 15px; }
+  .info .sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .info .sizes span { min-width: 0; height: 44px; padding: 0; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .info { gap: 5px; padding-block: 8px; }
+  .info h2 { font-size: 20px; }
+  .info:has(.error:not(:empty)) #left { display: none; }
+}
+/* On short screens the label-size note, also in the questions, gives its space to the photo */
+@media (max-width: 760px) and (max-height: 600px), (max-height: 500px) and (orientation: landscape) {
+  .info .btn + .note { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
