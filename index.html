@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kova</title>
+<meta name="claude:search" content="Online clothing shop for original Tommy Hilfiger, Armani Exchange and BOSS polos, tees and caps imported from the United States. Browse a clothes rail, filter by brand, type and size, fill a cart and send the order by WhatsApp. Black and white storefront with white-background photos in Spanish and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Polos, remeras y gorras originales traídos de Estados Unidos a Paraguay. Pedí por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#tienda" data-t="skip"></a>
+
+<header class="top">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M20 12V9a4 4 0 1 0-4-4M20 12 3 23q-2 3 2 3h30q4 0 2-3Z"/></svg><span data-shop></span></a>
+  <nav>
+    <a href="#tienda" data-t="navShop"></a>
+    <a href="#como" data-t="navHow"></a>
+    <a href="#preguntas" data-t="navFaq"></a>
+  </nav>
+  <button id="lang" class="plain"></button>
+  <button id="cartBtn" class="cart-btn"><span data-t="cart"></span> <b id="count">0</b></button>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap intro">
+      <h1 data-t="h1"></h1>
+      <div>
+        <p data-t="lead"></p>
+        <a class="btn" href="#tienda" data-t="seeAll"></a>
+      </div>
+    </div>
+    <div class="rail-box">
+      <div class="rail" id="rail" tabindex="0" role="region"><ul id="railList"></ul></div>
+      <button class="arrow" id="prev" data-move="-1">‹</button>
+      <button class="arrow" id="next" data-move="1">›</button>
+    </div>
+  </section>
+
+  <section class="wrap shop" id="tienda">
+    <div class="shop-head">
+      <h2 data-t="shopTitle"></h2>
+    </div>
+    <div class="filters">
+      <div class="chips" id="brands" role="group"></div>
+      <label><span data-t="type"></span><select id="fType"></select></label>
+      <label><span data-t="size"></span><select id="fSize"></select></label>
+      <label><span data-t="sort"></span><select id="fSort"></select></label>
+    </div>
+    <p id="results" aria-live="polite"></p>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <section class="how" id="como">
+    <div class="wrap">
+      <h2 data-t="howTitle"></h2>
+      <ol id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="wrap faq" id="preguntas">
+    <h2 data-t="faqTitle"></h2>
+    <div id="faqs"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong data-shop></strong>
+    <p data-t="footer"></p>
+    <p class="links"><a id="footWa" target="_blank" rel="noopener">WhatsApp</a><a id="footIg" target="_blank" rel="noopener">Instagram</a></p>
+    <small data-t="legal"></small>
+  </div>
+</footer>
+
+<dialog id="product" aria-labelledby="pName"></dialog>
+<dialog id="cart" aria-labelledby="cartTitle"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="products.js"></script>
+<script src="cutouts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
